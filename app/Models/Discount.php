@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\DB;
 
 class Discount extends Model
 {
@@ -16,6 +17,14 @@ class Discount extends Model
         'end_date',
         'is_active',
     ];
+
+    protected static function booted(): void
+    {
+        // Remove pivot rows first; the discountables FK has no ON DELETE CASCADE.
+        static::deleting(function (Discount $discount) {
+            DB::table('discountables')->where('discount_id', $discount->getKey())->delete();
+        });
+    }
 
     public function scopeActive(Builder $q): Builder
     {
