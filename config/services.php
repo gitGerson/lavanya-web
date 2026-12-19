@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'ai_api' => [
+        'token' => env('AI_API_TOKEN'),
+    ],
+
 ];
